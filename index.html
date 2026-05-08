@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Edit · My Reading List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <h1 class="site-title">The Daily Edit</h1>
+                <div class="header-meta">
+                    <span class="date" id="current-date"></span>
+                    <button class="add-btn" id="add-btn">+ SAVE ARTICLE</button>
+                </div>
+            </div>
+            <div class="header-schedule">
+                <span class="schedule-item">ARTICLES · <span id="total-count">0</span></span>
+                <span class="schedule-item">UNREAD · <span id="unread-count">0</span></span>
+                <span class="edition-badge">MY READING LIST</span>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2 class="hero-title">Your reading, saved.</h2>
+            <p class="hero-description">
+                Articles, posts, and pieces you've come across and want to read later. 
+                Save anything, categorize it, read it when you're ready.
+            </p>
+        </section>
+
+        <!-- Add Article Modal -->
+        <div class="modal-overlay" id="modal-overlay">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 class="modal-title">Save an article</h3>
+                    <button class="modal-close" id="modal-close">&times;</button>
+                </div>
+                <form id="article-form">
+                    <div class="form-group">
+                        <label for="article-url">URL</label>
+                        <input type="url" id="article-url" placeholder="https://..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="article-title">Title</label>
+                        <input type="text" id="article-title" placeholder="Article title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="article-summary">Summary / Notes (optional)</label>
+                        <textarea id="article-summary" placeholder="Why you want to read this..." rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="article-category">Category</label>
+                            <select id="article-category">
+                                <option value="general">General</option>
+                                <option value="tech">Tech</option>
+                                <option value="design">Design</option>
+                                <option value="business">Business</option>
+                                <option value="science">Science</option>
+                                <option value="culture">Culture</option>
+                                <option value="health">Health</option>
+                                <option value="career">Career</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="article-source">Source (optional)</label>
+                            <input type="text" id="article-source" placeholder="e.g. Hacker News, Twitter...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="article-tags">Tags (comma separated, optional)</label>
+                        <input type="text" id="article-tags" placeholder="e.g. AI, productivity, startup">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="modal-cancel">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Article</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <nav class="filter-bar">
+            <span class="filter-label">FILTER ·</span>
+            <button class="filter-btn active" data-filter="all">ALL</button>
+            <button class="filter-btn" data-filter="unread">UNREAD</button>
+            <button class="filter-btn" data-filter="read">READ</button>
+            <span class="filter-divider">|</span>
+            <button class="filter-btn" data-filter="tech">TECH</button>
+            <button class="filter-btn" data-filter="design">DESIGN</button>
+            <button class="filter-btn" data-filter="business">BUSINESS</button>
+            <button class="filter-btn" data-filter="science">SCIENCE</button>
+            <button class="filter-btn" data-filter="culture">CULTURE</button>
+            <button class="filter-btn" data-filter="health">HEALTH</button>
+            <button class="filter-btn" data-filter="career">CAREER</button>
+            <button class="filter-btn" data-filter="general">GENERAL</button>
+        </nav>
+
+        <!-- Search -->
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search articles, tags, notes...">
+        </div>
+
+        <!-- Articles List -->
+        <main class="articles" id="articles-list">
+            <!-- Dynamic content rendered here -->
+        </main>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state">
+            <p class="empty-icon">📚</p>
+            <p class="empty-title">No articles saved yet</p>
+            <p class="empty-text">Click "+ SAVE ARTICLE" to add your first read-later piece.</p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <span class="footer-title">THE DAILY EDIT · YOUR PERSONAL READING DASHBOARD</span>
+                <div class="footer-actions">
+                    <button class="footer-btn" id="export-btn">EXPORT JSON</button>
+                    <button class="footer-btn" id="import-btn">IMPORT</button>
+                    <input type="file" id="import-file" accept=".json" hidden>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
